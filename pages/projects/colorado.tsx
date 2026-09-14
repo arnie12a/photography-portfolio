@@ -1,8 +1,7 @@
 import Head from "next/head"
 import Link from "next/link"
 import Image from "next/image"
-
-import LightGallery from "lightgallery/react"
+import dynamic from "next/dynamic"
 
 import lgThumbnail from "lightgallery/plugins/thumbnail"
 import lgZoom from "lightgallery/plugins/zoom"
@@ -20,38 +19,55 @@ import moose from "../../public/places/colorado/moose.jpg"
 import jackHikingBuddy from "../../public/places/colorado/jackHikingBuddy.jpg"
 import photosAtBlueLake from "../../public/places/colorado/photosAtBlueLake.jpg"
 
+// Load LightGallery only in the browser
+const LightGallery = dynamic(
+  () => import("lightgallery/react"),
+  {
+    ssr: false,
+  }
+)
+
 const IMAGES = [
   {
-    src: blueLake.src,
-    alt: "Blue Lake, Colorado",
-  },
-  {
-    src: lakeBeforeBlueLake.src,
-    alt: "Lake before Blue Lake, Colorado",
-  },
-  {
-    src: craterLake.src,
-    alt: "Crater Lake, Colorado",
-  },
-  {
-    src: mitchelLake.src,
-    alt: "Mitchel Lake, Colorado",
-  },
-  {
-    src: craterLakeHikeTwoLakesBelow.src,
+    src: craterLakeHikeTwoLakesBelow,
     alt: "Two lakes below Crater Lake, Colorado",
+    title: "Crater Lake Trail",
   },
   {
-    src: moose.src,
-    alt: "Moose in Colorado",
-  },
-  {
-    src: jackHikingBuddy.src,
-    alt: "Hiking in Colorado",
-  },
-  {
-    src: photosAtBlueLake.src,
+    src: blueLake,
     alt: "Blue Lake, Colorado",
+    title: "Blue Lake",
+  },
+  {
+    src: lakeBeforeBlueLake,
+    alt: "Lake before Blue Lake, Colorado",
+    title: "Blue Lake Trail",
+  },
+  {
+    src: craterLake,
+    alt: "Crater Lake, Colorado",
+    title: "Crater Lake",
+  },
+  {
+    src: mitchelLake,
+    alt: "Mitchell Lake, Colorado",
+    title: "Mitchell Lake",
+  },
+  
+  {
+    src: moose,
+    alt: "Moose in Colorado",
+    title: "Colorado Wildlife",
+  },
+  {
+    src: jackHikingBuddy,
+    alt: "Hiking in Colorado",
+    title: "On the Trail",
+  },
+  {
+    src: photosAtBlueLake,
+    alt: "Blue Lake, Colorado",
+    title: "Blue Lake",
   },
 ]
 
@@ -60,6 +76,11 @@ export default function ColoradoProject() {
     <div className="min-h-screen bg-stone-950 text-stone-200">
       <Head>
         <title>Colorado — Arnav Karnik Photography</title>
+
+        <meta
+          name="description"
+          content="A photographic collection from the mountains and alpine lakes of Colorado."
+        />
       </Head>
 
       {/* Header */}
@@ -105,67 +126,168 @@ export default function ColoradoProject() {
       </header>
 
       {/* Main */}
-      <main className="pt-[130px] pb-32 w-full">
-        <h1
-          className="
-            text-5xl md:text-6xl
-            font-light
-            tracking-tight
-            mb-12
-            text-center
-          "
-        >
-          Colorado
-        </h1>
+      <main className="pt-[150px] pb-32">
+        {/* Title / Intro */}
+        <section className="mx-auto max-w-6xl px-6 md:px-10">
+          <div className="mb-16 grid grid-cols-1 items-end gap-8 md:grid-cols-[1fr_auto] md:mb-20">
+            <div>
+              <p className="mb-5 text-[10px] uppercase tracking-[0.45em] text-stone-500">
+                Colorado · United States
+              </p>
+
+              <h1 className="text-6xl font-light tracking-[-0.04em] text-stone-100 md:text-8xl">
+                Colorado
+              </h1>
+            </div>
+
+            <p className="max-w-xs pb-2 text-sm leading-7 text-stone-500 md:text-right">
+              Alpine lakes, mountain trails, wildlife, and moments from the
+              Colorado high country.
+            </p>
+          </div>
+        </section>
 
         {/* Gallery */}
-        <div className="px-4 md:px-8 lg:px-12">
+        <section className="mx-auto max-w-7xl px-4 md:px-8">
           <LightGallery
             speed={500}
             plugins={[lgThumbnail, lgZoom]}
+            selector="a"
+            closable={true}
+            controls={true}
+            counter={true}
+            download={true}
             elementClassNames="
               grid
               grid-cols-1
+              gap-5
               md:grid-cols-2
-              gap-4
-              md:gap-6
-              items-start
+              md:gap-8
             "
           >
-            {IMAGES.map((image) => (
+            {IMAGES.map((image, index) => (
               <a
-                key={image.src}
-                href={image.src}
-                className="
+                key={image.src.src}
+                href={image.src.src}
+                data-lg-size={`${image.src.width}-${image.src.height}`}
+                className={`
+                  group
                   block
-                  w-full
                   cursor-pointer
                   overflow-hidden
-                  rounded-md
-                  group
-                "
+                  rounded-xl
+                  ${index === 0 ? "md:col-span-2" : ""}
+                  ${
+                    index === 3 || index === 6
+                      ? "md:translate-y-10"
+                      : ""
+                  }
+                `}
               >
-                <div className="relative w-full">
-                <Image
-  src={image.src}
-  alt={image.alt}
-  width={1600}
-  height={1200}
-  className="
-    block
-    w-full
-    h-auto
-    rounded-md
-    transition-transform
-    duration-500
-    group-hover:scale-[1.02]
-  "
-/>
+                {/* Image */}
+                <div
+                  className={`
+                    relative
+                    overflow-hidden
+                    rounded-xl
+                    bg-stone-900
+                    ${index === 0 ? "aspect-[16/8]" : ""}
+                  `}
+                >
+                  {index === 0 ? (
+                    <Image
+                      src={image.src}
+                      alt={image.alt}
+                      fill
+                      priority
+                      sizes="(max-width: 768px) 100vw, 1200px"
+                      placeholder="blur"
+                      className="
+                        object-cover
+                        transition-transform
+                        duration-700
+                        ease-out
+                        group-hover:scale-[1.025]
+                      "
+                    />
+                  ) : (
+                    <Image
+                      src={image.src}
+                      alt={image.alt}
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      placeholder="blur"
+                      className="
+                        block
+                        w-full
+                        h-auto
+                        object-cover
+                        transition-transform
+                        duration-700
+                        ease-out
+                        group-hover:scale-[1.025]
+                      "
+                    />
+                  )}
+
+                  {/* Hero gradient */}
+                  {index === 0 && (
+                    <div
+                      className="
+                        pointer-events-none
+                        absolute
+                        inset-0
+                        bg-gradient-to-t
+                        from-black/40
+                        via-transparent
+                        to-transparent
+                      "
+                    />
+                  )}
+                </div>
+
+                {/* Image information */}
+                <div className="mt-3 flex items-center justify-between px-1">
+                  <span
+                    className="
+                      text-[10px]
+                      uppercase
+                      tracking-[0.28em]
+                      text-stone-600
+                    "
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+
+                  <span
+                    className="
+                      text-[10px]
+                      uppercase
+                      tracking-[0.2em]
+                      text-stone-700
+                      transition-colors
+                      group-hover:text-stone-400
+                    "
+                  >
+                    {image.title}
+                  </span>
                 </div>
               </a>
             ))}
           </LightGallery>
-        </div>
+        </section>
+
+        {/* End of Project */}
+        <section className="mx-auto mt-40 max-w-4xl px-6 text-center">
+          <div className="mx-auto mb-8 h-px w-16 bg-stone-800" />
+
+          <p className="text-[10px] uppercase tracking-[0.45em] text-stone-600">
+            End of project
+          </p>
+
+          <p className="mt-5 text-sm text-stone-500">
+            Colorado · United States
+          </p>
+        </section>
       </main>
 
       {/* Footer */}
