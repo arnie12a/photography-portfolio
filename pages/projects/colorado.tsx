@@ -18,6 +18,12 @@ import craterLakeHikeTwoLakesBelow from "../../public/places/colorado/craterLake
 import moose from "../../public/places/colorado/moose.jpg"
 import jackHikingBuddy from "../../public/places/colorado/jackHikingBuddy.jpg"
 import photosAtBlueLake from "../../public/places/colorado/photosAtBlueLake.jpg"
+import continentalDivide from "../../public/places/colorado/continentalDivide.jpg"
+import coupleOnTopOfGraysPeak from "../../public/places/colorado/coupleOnTopOfGraysPeak.jpg"
+import grantCamille from "../../public/places/colorado/fallColors.jpg"
+import gardenOfTheGods from "../../public/places/colorado/gardenOfTheGods.jpg"
+import peopleOnGraysPeak from "../../public/places/colorado/peopleOnGraysPeak.jpg"
+import fromGraysPeak from "../../public/places/colorado/fromGraysPeak.jpg"
 
 // Load LightGallery only in the browser
 const LightGallery = dynamic(
@@ -69,6 +75,36 @@ const IMAGES = [
     alt: "Blue Lake, Colorado",
     title: "Blue Lake",
   },
+  {
+    src: continentalDivide,
+    alt: "Continental Divide, Colorado",
+    title: "Continental Divide",  
+  },
+  {
+    src: coupleOnTopOfGraysPeak,
+    alt: "Grays Peak",
+    title: "Grays Peak Summit",
+  },
+  {
+    src: grantCamille,
+    alt: "Fall Colors in Colorado",
+    title: "Fall Colors",
+  },
+  {
+    src: gardenOfTheGods,
+    alt: "Garden of the Gods, Colorado",
+    title: "Garden of the Gods",
+  },
+  {
+    src: peopleOnGraysPeak,
+    alt: "People on Grays Peak, Colorado",
+    title: "Grays Peak Summit", 
+  },
+  {
+    src: fromGraysPeak,
+    alt: "View from Grays Peak, Colorado",
+    title: "View from Grays Peak", 
+  }
 ]
 
 export default function ColoradoProject() {
@@ -79,7 +115,7 @@ export default function ColoradoProject() {
 
         <meta
           name="description"
-          content="A photographic collection from the mountains and alpine lakes of Colorado."
+          content="My collection of photos from Colorado"
         />
       </Head>
 
@@ -141,8 +177,7 @@ export default function ColoradoProject() {
             </div>
 
             <p className="max-w-xs pb-2 text-sm leading-7 text-stone-500 md:text-right">
-              Alpine lakes, mountain trails, wildlife, and moments from the
-              Colorado high country.
+              My collection of photos from Colorado
             </p>
           </div>
         </section>
@@ -280,9 +315,7 @@ export default function ColoradoProject() {
         <section className="mx-auto mt-40 max-w-4xl px-6 text-center">
           <div className="mx-auto mb-8 h-px w-16 bg-stone-800" />
 
-          <p className="text-[10px] uppercase tracking-[0.45em] text-stone-600">
-            End of project
-          </p>
+         
 
           <p className="mt-5 text-sm text-stone-500">
             Colorado · United States
