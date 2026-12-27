@@ -1,12 +1,19 @@
-import '@/styles/globals.css'
-import type { AppProps } from 'next/app'
-import { Analytics } from '@vercel/analytics/react'
+import "../styles/globals.css"
+import type { AppProps } from "next/app"
+import { Analytics } from "@vercel/analytics/react"
 
-export default function App({ Component, pageProps }: AppProps) {
+import "lightgallery/css/lightgallery.css"
+import "lightgallery/css/lg-zoom.css"
+import "lightgallery/css/lg-thumbnail.css"
+
+export default function App({
+  Component,
+  pageProps,
+}: AppProps) {
   return (
-    <div className="font-sans h-full">
+    <>
       <Component {...pageProps} />
       <Analytics />
-    </div>
+    </>
   )
 }
